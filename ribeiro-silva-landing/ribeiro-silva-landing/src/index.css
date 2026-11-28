@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    font-feature-settings: 'ss01', 'cv11';
+  }
+  :focus-visible { outline: 2px solid #d9b75f; outline-offset: 3px; border-radius: 6px; }
+  ::selection { background: #d9b75f; color: #0a1030; }
+}
+
+@layer components {
+  .gold-text {
+    background: linear-gradient(120deg, #f3e3b3 0%, #d9b75f 45%, #a87e27 100%);
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .btn {
+    @apply inline-flex min-h-[48px] whitespace-nowrap items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold transition duration-300;
+  }
+  .btn-gold {
+    @apply btn text-navy-950 shadow-gold hover:-translate-y-0.5 hover:brightness-110 active:translate-y-0;
+    background: linear-gradient(120deg, #f3e3b3 0%, #d9b75f 50%, #b88a2e 100%);
+  }
+  .btn-line {
+    @apply btn border border-white/30 text-white hover:border-gold-400 hover:text-gold-300;
+  }
+  .btn-navy {
+    @apply btn bg-navy-900 text-white hover:bg-navy-700;
+  }
+  .section-title { text-wrap: balance; @apply text-[2rem] leading-[1.12] tracking-[-0.02em] sm:text-[2.6rem] lg:text-[3.1rem]; }
+  .portrait-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 16%);
+    mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent), linear-gradient(to bottom, transparent, #000 16%);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+  .hero-bg {
+    background:
+      radial-gradient(60% 55% at 78% 45%, rgba(63,86,184,.55), transparent 70%),
+      radial-gradient(40% 40% at 8% 0%, rgba(196,154,60,.16), transparent 70%),
+      linear-gradient(180deg, #2e419a 0%, #1b2766 38%, #101a4d 100%);
+  }
+}
+
+/* Entrada do hero: uma única sequência orquestrada */
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.rise { opacity: 0; animation: rise .9s cubic-bezier(.2,.7,.2,1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 150ms); }
+.draw { transform-origin: left; transform: scaleX(0); animation: draw 1.2s cubic-bezier(.6,.1,.2,1) .5s forwards; }
+.marquee-track { animation: marquee 38s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .rise, .draw { animation: none; opacity: 1; transform: none; }
+  .marquee-track { animation: none; }
+}
