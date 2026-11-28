@@ -1,4 +1,5 @@
 import { STEPS } from '../data'
+import AnimatedContent from './AnimatedContent'
 
 export default function Process() {
   return (
@@ -8,7 +9,8 @@ export default function Process() {
           Um caminho claro, <span className="font-light">sem juridiquês.</span>
         </h2>
 
-        <ol className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+        <AnimatedContent stagger={0.12} distance={32} duration={0.8} className="mt-14">
+        <ol className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
           {STEPS.map((s, i) => (
             <li key={s.title} className="relative lg:pr-6">
               <div className="flex items-center gap-4">
@@ -22,6 +24,7 @@ export default function Process() {
             </li>
           ))}
         </ol>
+        </AnimatedContent>
       </div>
     </section>
   )

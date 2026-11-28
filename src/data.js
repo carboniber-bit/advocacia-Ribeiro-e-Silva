@@ -70,3 +70,9 @@ export const REVIEWS = [
     text: 'Lugar incrível, de onde a gente sai com o coração tranquilo e a mente afiada. Além de ser um espaço super aconchegante, a Dra. Simone é uma verdadeira referência em sabedoria e conhecimento no Direito. Indico de olhos fechados!',
   },
 ]
+
+// Horário de funcionamento (America/Sao_Paulo). 0 = domingo ... 6 = sábado
+export const TZ = 'America/Sao_Paulo'
+export const OPEN_MIN = 10 * 60
+export const CLOSE_MIN = 18 * 60
+export const OPEN_DAYS = [1, 2, 3, 4, 5]

@@ -1,6 +1,7 @@
 import { MessageCircle, Star } from 'lucide-react'
 import { WHATSAPP } from '../data'
 import { Diamond } from './Icons'
+import OpenStatus from './OpenStatus'
 import monograma from '../assets/monograma.png'
 import foto from '../assets/dra-simone.jpg'
 
@@ -21,13 +22,16 @@ export default function Hero() {
         {/* texto */}
         <div className="relative z-10 pb-10 lg:col-span-7 lg:pb-24">
           <div className="rounded-[28px] border border-gold-400/30 bg-navy-950/35 p-7 shadow-card backdrop-blur-md sm:p-10 lg:max-w-[640px]">
-            <div className="rise inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pl-3 pr-4 text-[13px] font-medium text-white/90" style={{ '--i': 0 }}>
+            <div className="rise flex flex-wrap items-center gap-2" style={{ '--i': 0 }}>
+              <OpenStatus />
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pl-3 pr-4 text-[13px] font-medium text-white/90">
               <span className="flex text-gold-400" aria-hidden="true">
                 {Array.from({ length: 5 }).map((_, i) => (
                   <Star key={i} className="h-3.5 w-3.5 fill-current" />
                 ))}
               </span>
               <span>5,0 · 44 avaliações no Google</span>
+              </div>
             </div>
 
             <h1 className="mt-6 text-[2.35rem] leading-[1.06] tracking-[-0.025em] sm:text-[3.2rem] lg:text-[3.6rem]">

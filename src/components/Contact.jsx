@@ -1,6 +1,7 @@
-import { MapPin, Phone, MessageCircle, ArrowUpRight } from 'lucide-react'
+import { Clock, MapPin, Phone, MessageCircle, ArrowUpRight } from 'lucide-react'
 import { ADDRESS_LINES, INSTAGRAM, INSTAGRAM_HANDLE, MAPS_LINK, MAP_EMBED, PHONE_HREF, PHONE_LABEL, WHATSAPP } from '../data'
 import { InstagramIcon } from './Icons'
+import OpenStatus, { useStatus } from './OpenStatus'
 
 const Row = ({ icon: Icon, title, children }) => (
   <div className="flex gap-4">
@@ -15,6 +16,12 @@ const Row = ({ icon: Icon, title, children }) => (
 )
 
 export default function Contact() {
+  const status = useStatus()
+  const rows = [
+    { label: 'Segunda a sexta', time: '10h às 18h', today: status.day >= 1 && status.day <= 5 },
+    { label: 'Sábado', time: 'Fechado', today: status.day === 6 },
+    { label: 'Domingo', time: 'Fechado', today: status.day === 0 },
+  ]
   return (
     <section id="contato" className="bg-mist py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-12 lg:gap-14 lg:px-8">
@@ -34,7 +41,20 @@ export default function Contact() {
             </Row>
             <Row icon={Phone} title="Telefone e WhatsApp">
               <a href={PHONE_HREF} className="font-medium text-ink hover:text-navy-700">{PHONE_LABEL}</a>
-              <span className="block">Horários e agendamentos pelo WhatsApp.</span>
+              <span className="block">Agendamentos pelo WhatsApp.</span>
+            </Row>
+            <Row icon={Clock} title="Horário de atendimento">
+              <div id="horarios" className="scroll-mt-24">
+                <OpenStatus className="!text-ink !border-navy-900/15 !bg-white" />
+                <ul className="mt-3 max-w-xs space-y-1.5">
+                  {rows.map((r) => (
+                    <li key={r.label} aria-current={r.today ? 'date' : undefined} className={`flex justify-between gap-6 rounded-md px-2 py-1 ${r.today ? 'bg-navy-900 text-white' : ''}`}>
+                      <span>{r.label}</span>
+                      <span className="font-medium">{r.time}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </Row>
             <Row icon={InstagramIcon} title="Instagram">
               <a href={INSTAGRAM} target="_blank" rel="noopener noreferrer" className="font-medium text-ink hover:text-navy-700">{INSTAGRAM_HANDLE}</a>

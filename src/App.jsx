@@ -5,6 +5,7 @@ import About from './components/About'
 import Services from './components/Services'
 import Process from './components/Process'
 import Reviews from './components/Reviews'
+import DigitalReach from './components/DigitalReach'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
 import { WHATSAPP } from './data'
@@ -19,6 +20,7 @@ export default function App() {
         <Services />
         <Process />
         <Reviews />
+        <DigitalReach />
         <Contact />
       </main>
       <Footer />
