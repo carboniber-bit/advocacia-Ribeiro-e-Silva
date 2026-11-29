@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUpRight, Check, HardHat, Landmark, Scale, Users, Plus } from 'lucide-react'
 import { AREAS, WHATSAPP } from '../data'
+import beca from '../assets/dra-simone-beca.jpg'
 import AnimatedContent from './AnimatedContent'
 
 const ICONS = { HardHat, Landmark, Scale, Users }
@@ -11,7 +12,7 @@ export default function Services() {
   return (
     <section id="areas" className="bg-mist py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <AnimatedContent stagger={0.12} distance={40} className="lg:col-span-5">
+        <AnimatedContent stagger={0.12} distance={40} className="self-start lg:col-span-5">
           <h2 className="section-title font-semibold">
             Áreas de atuação
             <span className="mt-1 block font-light text-ink/80">para cada fase da vida.</span>
@@ -22,6 +23,9 @@ export default function Services() {
           <a href={WHATSAPP} target="_blank" rel="noopener noreferrer" className="btn-navy mt-8">
             Não sei qual é o meu caso
           </a>
+          <figure className="relative mt-10 hidden max-w-[280px] overflow-hidden rounded-[28px] border border-gold-400/50 shadow-card lg:block">
+            <img src={beca} alt="Dra. Simone vestindo beca" width="485" height="657" loading="lazy" className="block h-auto w-full" />
+          </figure>
         </AnimatedContent>
 
         <AnimatedContent distance={60} duration={0.9} delay={0.1} className="lg:col-span-7">

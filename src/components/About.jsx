@@ -1,6 +1,6 @@
 import { MessageCircle } from 'lucide-react'
 import { WHATSAPP } from '../data'
-import foto from '../assets/dra-simone.jpg'
+import foto from '../assets/dra-simone-notebook.jpg'
 import AnimatedContent from './AnimatedContent'
 
 const STATS = [
@@ -20,11 +20,11 @@ export default function About() {
             <div className="relative sm:col-span-2">
               <img
                 src={foto}
-                alt="Dra. Simone em seu escritório"
+                alt="Dra. Simone trabalhando no notebook em seu escritório"
                 loading="lazy"
-                width="675"
-                height="837"
-                className="h-full max-h-[360px] w-full object-cover object-[50%_30%] sm:max-h-none"
+                width="610"
+                height="797"
+                className="h-full max-h-[360px] w-full object-cover object-[50%_22%] sm:max-h-none"
               />
             </div>
             <div className="flex flex-col justify-center p-7 text-white sm:col-span-3">
