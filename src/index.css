@@ -6,6 +6,7 @@
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
   body {
     @apply bg-white font-sans text-ink antialiased;
+    overflow-x: clip;
     font-feature-settings: 'ss01', 'cv11';
   }
   :focus-visible { outline: 2px solid #d9b75f; outline-offset: 3px; border-radius: 6px; }

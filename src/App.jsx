@@ -1,3 +1,5 @@
+import { useEffect } from 'react'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MessageCircle } from 'lucide-react'
 import Header from './components/Header'
 import Hero from './components/Hero'
@@ -11,6 +13,13 @@ import Footer from './components/Footer'
 import { WHATSAPP } from './data'
 
 export default function App() {
+  useEffect(() => {
+    const refresh = () => ScrollTrigger.refresh()
+    document.fonts?.ready.then(refresh)
+    window.addEventListener('load', refresh)
+    return () => window.removeEventListener('load', refresh)
+  }, [])
+
   return (
     <>
       <Header />

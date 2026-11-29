@@ -2,6 +2,7 @@ import { Clock, MapPin, Phone, MessageCircle, ArrowUpRight } from 'lucide-react'
 import { ADDRESS_LINES, INSTAGRAM, INSTAGRAM_HANDLE, MAPS_LINK, MAP_EMBED, PHONE_HREF, PHONE_LABEL, WHATSAPP } from '../data'
 import { InstagramIcon } from './Icons'
 import OpenStatus, { useStatus } from './OpenStatus'
+import AnimatedContent from './AnimatedContent'
 
 const Row = ({ icon: Icon, title, children }) => (
   <div className="flex gap-4">
@@ -25,7 +26,7 @@ export default function Contact() {
   return (
     <section id="contato" className="bg-mist py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 lg:grid-cols-12 lg:gap-14 lg:px-8">
-        <div className="lg:col-span-5">
+        <AnimatedContent stagger={0.12} distance={40} className="lg:col-span-5">
           <h2 className="section-title font-semibold">
             Venha conversar
             <span className="block font-light text-ink/80">ou fale de onde estiver.</span>
@@ -64,9 +65,10 @@ export default function Contact() {
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             Chamar no WhatsApp
           </a>
-        </div>
+        </AnimatedContent>
 
-        <div className="overflow-hidden rounded-[28px] border border-navy-900/10 bg-white shadow-card lg:col-span-7">
+        <AnimatedContent distance={60} duration={1} className="lg:col-span-7">
+        <div className="h-full overflow-hidden rounded-[28px] border border-navy-900/10 bg-white shadow-card">
           <iframe
             title="Mapa: Ribeiro & Silva Advocacia, Av. João de Andrade, 1824, Osasco"
             src={MAP_EMBED}
@@ -75,6 +77,7 @@ export default function Contact() {
             className="h-[360px] w-full border-0 lg:h-full lg:min-h-[480px]"
           />
         </div>
+        </AnimatedContent>
       </div>
     </section>
   )

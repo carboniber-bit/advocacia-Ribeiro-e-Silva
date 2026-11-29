@@ -1,6 +1,7 @@
 import { MessageCircle } from 'lucide-react'
 import { WHATSAPP } from '../data'
 import foto from '../assets/dra-simone.jpg'
+import AnimatedContent from './AnimatedContent'
 
 const STATS = [
   { v: '5,0', l: 'Nota no Google' },
@@ -13,7 +14,8 @@ export default function About() {
   return (
     <section id="sobre" className="bg-white py-20 lg:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-12 lg:gap-16 lg:px-8">
-        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-600 to-navy-900 shadow-card lg:col-span-6">
+        <AnimatedContent direction="horizontal" reverse distance={90} duration={1} blur={6} className="lg:col-span-6">
+        <div className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-600 to-navy-900 shadow-card">
           <div className="grid sm:grid-cols-5">
             <div className="relative sm:col-span-2">
               <img
@@ -45,8 +47,9 @@ export default function About() {
             ))}
           </dl>
         </div>
+        </AnimatedContent>
 
-        <div className="lg:col-span-6">
+        <AnimatedContent stagger={0.12} distance={40} className="lg:col-span-6">
           <h2 className="section-title font-semibold">
             Um escritório onde você sai com o coração tranquilo.
           </h2>
@@ -60,7 +63,7 @@ export default function About() {
             <MessageCircle className="h-5 w-5" aria-hidden="true" />
             Conversar com a Dra. Simone
           </a>
-        </div>
+        </AnimatedContent>
       </div>
     </section>
   )

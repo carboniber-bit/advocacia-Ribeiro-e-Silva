@@ -1,3 +1,6 @@
+import { useEffect, useRef } from 'react'
+import { gsap } from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { MessageCircle, Star } from 'lucide-react'
 import { WHATSAPP } from '../data'
 import { Diamond } from './Icons'
@@ -7,11 +10,29 @@ import foto from '../assets/dra-simone.jpg'
 
 const MARQUEE = ['Direito Trabalhista', 'Direito Previdenciário', 'Direito Cível', 'Direito de Família', 'Atendimento em todo o Brasil']
 
+gsap.registerPlugin(ScrollTrigger)
+
 export default function Hero() {
+  const section = useRef(null)
+  const mark = useRef(null)
+  const card = useRef(null)
+
+  // paralaxe suave: a marca d'água sobe mais devagar que a página
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const ctx = gsap.context(() => {
+      const st = { trigger: section.current, start: 'top top', end: 'bottom top', scrub: true }
+      gsap.to(mark.current, { yPercent: -28, rotate: -4, ease: 'none', scrollTrigger: st })
+      gsap.to(card.current, { y: -40, ease: 'none', scrollTrigger: st })
+    }, section)
+    return () => ctx.revert()
+  }, [])
+
   return (
-    <section id="topo" className="hero-bg relative overflow-hidden text-white">
+    <section ref={section} id="topo" className="hero-bg relative overflow-hidden text-white">
       {/* monograma como marca d'água */}
       <img
+        ref={mark}
         src={monograma}
         alt=""
         aria-hidden="true"
@@ -21,7 +42,7 @@ export default function Hero() {
       <div id="conteudo" className="relative mx-auto grid max-w-7xl items-end px-5 pb-0 pt-28 lg:min-h-[760px] lg:grid-cols-12 lg:px-8 lg:pt-32">
         {/* texto */}
         <div className="relative z-10 pb-10 lg:col-span-7 lg:pb-24">
-          <div className="rounded-[28px] border border-gold-400/30 bg-navy-950/35 p-7 shadow-card backdrop-blur-md sm:p-10 lg:max-w-[640px]">
+          <div ref={card} className="rounded-[28px] border border-gold-400/30 bg-navy-950/35 p-7 shadow-card backdrop-blur-md sm:p-10 lg:max-w-[640px]">
             <div className="rise flex flex-wrap items-center gap-2" style={{ '--i': 0 }}>
               <OpenStatus />
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 py-1.5 pl-3 pr-4 text-[13px] font-medium text-white/90">

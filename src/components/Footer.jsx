@@ -2,11 +2,12 @@ import { MessageCircle } from 'lucide-react'
 import { INSTAGRAM, INSTAGRAM_HANDLE, NAV, PHONE_HREF, PHONE_LABEL, WHATSAPP } from '../data'
 import { InstagramIcon } from './Icons'
 import logo from '../assets/logo-completo.png'
+import AnimatedContent from './AnimatedContent'
 
 export default function Footer() {
   return (
     <footer className="bg-navy-950 text-white">
-      <div className="mx-auto max-w-7xl px-5 py-20 text-center lg:px-8">
+      <AnimatedContent stagger={0.15} distance={40} className="mx-auto max-w-7xl px-5 py-20 text-center lg:px-8">
         <h2 className="mx-auto max-w-3xl text-[2rem] font-semibold leading-[1.12] tracking-[-0.02em] sm:text-5xl">
           Seu caso merece <span className="font-light">atenção desde a primeira conversa.</span>
         </h2>
@@ -14,7 +15,7 @@ export default function Footer() {
           <MessageCircle className="h-5 w-5" aria-hidden="true" />
           Falar com a Dra. Simone
         </a>
-      </div>
+      </AnimatedContent>
 
       <div className="border-t border-gold-400/20">
         <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-12 lg:px-8">

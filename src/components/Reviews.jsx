@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowLeft, ArrowRight, Star } from 'lucide-react'
 import { REVIEWS } from '../data'
+import AnimatedContent from './AnimatedContent'
 
 export default function Reviews() {
   const [i, setI] = useState(0)
@@ -10,12 +11,15 @@ export default function Reviews() {
   return (
     <section id="avaliacoes" className="bg-white py-20 lg:py-28">
       <div className="mx-auto max-w-5xl px-5 lg:px-8">
+        <AnimatedContent distance={40}>
         <h2 className="section-title text-center font-semibold">
           O que dizem os clientes
           <span className="block font-light text-ink/80">no Google.</span>
         </h2>
+        </AnimatedContent>
 
-        <figure className="relative mt-12 overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-600 via-navy-800 to-navy-900 p-8 text-white shadow-card sm:p-14">
+        <AnimatedContent tilt={14} distance={60} duration={1} className="mt-12">
+        <figure className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-navy-600 via-navy-800 to-navy-900 p-8 text-white shadow-card sm:p-14">
           <div className="flex items-center gap-1 text-gold-400" role="img" aria-label="5 de 5 estrelas">
             {Array.from({ length: 5 }).map((_, k) => (
               <Star key={k} className="h-5 w-5 fill-current" aria-hidden="true" />
@@ -44,6 +48,7 @@ export default function Reviews() {
             </div>
           </figcaption>
         </figure>
+        </AnimatedContent>
         <p className="mt-4 text-center text-sm text-ink/60">
           {i + 1} de {REVIEWS.length} · Nota 5,0 com 44 avaliações no Google
         </p>
